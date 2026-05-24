@@ -1,0 +1,30 @@
+services:
+  admin-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: admin-runner
+    container_name: quanthire-admin
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8080/api/v1}
+      - NEXT_PUBLIC_APP_NAME=QuantHire — Admin
+      - NEXT_PUBLIC_APP_ENV=production
+    restart: unless-stopped
+
+  tenant-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: tenant-runner
+    container_name: quanthire-tenant
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8080/api/v1}
+      - NEXT_PUBLIC_APP_NAME=QuantHire — Tenant
+      - NEXT_PUBLIC_APP_ENV=production
+    restart: unless-stopped

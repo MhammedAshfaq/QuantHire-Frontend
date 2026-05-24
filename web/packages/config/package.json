@@ -1,0 +1,20 @@
+{
+  "name": "@coe/config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared COE configuration — ESLint, TypeScript, Tailwind, constants",
+  "main": "./constants/index.ts",
+  "types": "./constants/index.ts",
+  "exports": {
+    "./eslint": "./eslint/index.js",
+    "./tsconfig": "./tsconfig/nextjs.json",
+    "./tailwind": "./tailwind/index.ts",
+    "./constants": "./constants/index.ts"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "scripts": {
+    "clean": "rm -rf dist"
+  }
+}

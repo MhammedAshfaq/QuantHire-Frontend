@@ -1,0 +1,38 @@
+{
+  "name": "ai-recruitment-coe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "COE-standard monorepo for QuantHire SaaS — multi-tenant platform",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev:admin": "turbo dev --filter=@coe/admin-app",
+    "dev:tenant": "turbo dev --filter=@coe/tenant-app",
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "build:admin": "turbo build --filter=@coe/admin-app",
+    "build:tenant": "turbo build --filter=@coe/tenant-app",
+    "lint": "turbo lint",
+    "lint:fix": "turbo lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,css,md}\"",
+    "type-check": "turbo type-check",
+    "test": "turbo test",
+    "test:watch": "turbo test:watch",
+    "prepare": "husky || true",
+    "validate": "pnpm lint && pnpm format:check && pnpm type-check && pnpm test"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.4",
+    "husky": "^9.0.11",
+    "prettier": "^3.2.5",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^15.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint-config-prettier": "^9.1.0"
+  }
+}

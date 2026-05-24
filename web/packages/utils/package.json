@@ -1,0 +1,22 @@
+{
+  "name": "@coe/utils",
+  "version": "1.0.0",
+  "private": true,
+  "description": "COE shared utilities",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    "./api": "./api/index.ts",
+    "./auth": "./auth/index.ts",
+    "./format": "./format/index.ts",
+    "./validation": "./validation/index.ts",
+    "./tenant": "./tenant/index.ts",
+    "./logging": "./logging/index.ts"
+  },
+  "dependencies": {
+    "@coe/config": "workspace:*"
+  },
+  "scripts": {
+    "clean": "rm -rf dist"
+  }
+}

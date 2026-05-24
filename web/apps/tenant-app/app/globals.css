@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Tenant Branding CSS Custom Properties ─────────────────────────────── */
+
+:root {
+  --tenant-primary: 37 99 235;
+  --tenant-primary-light: 219 234 254;
+  --tenant-primary-dark: 30 58 138;
+}
+
+/* ─── Base Layer ─────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  h1 { @apply text-2xl dark:text-white; }
+  h2 { @apply text-xl dark:text-white; }
+  h3 { @apply text-lg dark:text-white; }
+  h4 { @apply text-base dark:text-white; }
+}
+
+/* ─── Component Layer ────────────────────────────────────────────────────── */
+
+@layer components {
+  .btn-primary-tenant {
+    @apply inline-flex items-center justify-center font-medium rounded-lg border border-transparent;
+    @apply transition-colors duration-150 ease-in-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    background-color: rgb(var(--tenant-primary));
+    color: #fff;
+  }
+  .btn-primary-tenant:hover {
+    background-color: rgb(var(--tenant-primary-dark));
+  }
+
+  .badge-tenant {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    background-color: rgb(var(--tenant-primary-light));
+    color: rgb(var(--tenant-primary-dark));
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150;
+    @apply text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100;
+    @apply dark:text-neutral-400 dark:hover:text-white dark:hover:bg-neutral-800;
+  }
+
+  .sidebar-link-active {
+    background-color: rgb(var(--tenant-primary-light));
+    color: rgb(var(--tenant-primary-dark));
+  }
+
+  .sidebar-link-active {
+    @apply dark:bg-blue-500/10 dark:text-blue-400;
+  }
+
+  .stat-card {
+    @apply bg-white rounded-xl shadow-card border border-neutral-200 p-6 dark:bg-neutral-900 dark:border-neutral-800;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-neutral-900 dark:text-white;
+  }
+
+  .stat-label {
+    @apply text-sm text-neutral-500 mt-1 dark:text-neutral-400;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  .page-header {
+    @apply flex items-center justify-between mb-8;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-neutral-900 dark:text-white;
+  }
+
+  .form-section {
+    @apply space-y-6;
+  }
+
+  .form-group {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-neutral-700 dark:text-neutral-300;
+  }
+}
+
+/* ─── Utility Layer ──────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--neutral-300)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(212 212 212);
+    border-radius: 3px;
+  }
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-slide-up {
+  animation: modal-slide-up 0.2s ease-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-24px) scale(1.05); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.15); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+.animate-gradient-shift { animation: gradient-shift 8s ease infinite; background-size: 200% 200%; }
+.animate-orbit { animation: orbit 12s linear infinite; }
+.animate-shimmer { animation: shimmer 3s linear infinite; background-size: 200% auto; }
